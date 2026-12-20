@@ -1,0 +1,3 @@
+.title { display: flex; align-items: center; gap: 0.5rem; color: var(--mat-sys-error); }
+.title.safe { color: var(--mat-sys-primary); }
+.danger { background: var(--mat-sys-error); color: var(--mat-sys-on-error); }

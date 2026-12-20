@@ -1,0 +1,19 @@
+<mat-toolbar class="bar">
+  <mat-icon class="logo">shield_person</mat-icon>
+  <div class="titles">
+    <span class="title">jidp admin</span>
+    <span class="subtitle">Test Identity Provider · not for production</span>
+  </div>
+  <span class="spacer"></span>
+  @if (userName(); as name) {
+    <button class="user" mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>{{ name }}<mat-icon>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <button mat-menu-item (click)="logOut()"><mat-icon>logout</mat-icon>Log out</button>
+    </mat-menu>
+  }
+</mat-toolbar>
+<main>
+  <router-outlet />
+</main>

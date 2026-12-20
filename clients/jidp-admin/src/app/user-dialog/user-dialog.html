@@ -1,0 +1,51 @@
+<h2 mat-dialog-title class="title">
+  <mat-icon>{{ isNew ? 'person_add' : 'manage_accounts' }}</mat-icon>
+  {{ isNew ? 'New user' : 'Edit ' + data.user.username }}
+</h2>
+<form #form="ngForm" (ngSubmit)="save()">
+  <mat-dialog-content class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>User name</mat-label>
+      <input matInput name="username" [(ngModel)]="user.username" required>
+      <mat-icon matPrefix>person</mat-icon>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput name="password" type="password" [(ngModel)]="user.password" [required]="isNew"
+        autocomplete="new-password">
+      <mat-icon matPrefix>lock</mat-icon>
+      @if (!isNew) {
+        <mat-hint>Empty = keep the current one</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Application</mat-label>
+      <mat-select name="clientId" [(ngModel)]="user.clientId" required>
+        @for (app of data.applications; track app) {
+          <mat-option [value]="app">{{ app }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>apps</mat-icon>
+      <mat-hint>The user can log in only to this client</mat-hint>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Roles</mat-label>
+      <mat-select name="roles" [(ngModel)]="roles" multiple required>
+        @for (role of roleOptions; track role) {
+          <mat-option [value]="role">{{ role }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>workspace_premium</mat-icon>
+      <mat-hint>ADMIN can use this admin app</mat-hint>
+    </mat-form-field>
+
+    <mat-slide-toggle name="enabled" [(ngModel)]="user.enabled">Enabled</mat-slide-toggle>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="form.invalid">
+      <mat-icon>save</mat-icon> Save
+    </button>
+  </mat-dialog-actions>
+</form>

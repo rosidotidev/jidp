@@ -1,0 +1,52 @@
+body {
+	font-family: system-ui, sans-serif;
+	background: #f2f3f5;
+	color: #1f2328;
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	padding-top: 10vh;
+}
+
+main {
+	background: #fff;
+	border: 1px solid #d0d7de;
+	border-radius: 8px;
+	padding: 2rem;
+	width: 20rem;
+}
+
+h1 {
+	margin: 0;
+}
+
+.subtitle {
+	color: #656d76;
+	font-size: 0.85rem;
+	margin-top: 0.25rem;
+}
+
+.error {
+	background: #ffebe9;
+	border: 1px solid #ff8182;
+	border-radius: 6px;
+	padding: 0.5rem 0.75rem;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+input {
+	font-size: 1rem;
+	padding: 0.4rem;
+	margin-bottom: 0.6rem;
+}
+
+button {
+	font-size: 1rem;
+	padding: 0.5rem;
+	cursor: pointer;
+}

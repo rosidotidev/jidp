@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>jidp - demo callback</title>
+	<link rel="stylesheet" href="/login.css">
+	<style>
+		main { width: 46rem; }
+		pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.75rem;
+			white-space: pre-wrap; word-break: break-all; }
+		.hidden { display: none; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Demo callback</h1>
+		<p class="subtitle">A fake client page: jidp sent your browser here at the end of the login
+			(step 6 of the Authorization Code flow). A real client app would do the next step by itself.</p>
+
+		<div id="success" class="hidden">
+			<p><b>code</b> (valid for 5 minutes, only once):</p>
+			<pre id="code"></pre>
+			<p><b>state</b>: <code id="state"></code></p>
+			<p>Exchange the code for the tokens:</p>
+			<pre id="curl"></pre>
+			<p>For <code>app1</code> or <code>app2</code>, replace <code>ac-client:ac-secret</code> with
+				<code>app1:app1-secret</code> or <code>app2:app2-secret</code>.</p>
+		</div>
+
+		<div id="failure" class="hidden">
+			<p class="error" role="alert">jidp answered with an error: <b id="error"></b></p>
+			<pre id="description"></pre>
+		</div>
+
+		<p id="empty" class="hidden">No <code>code</code> in the address: start the flow from the
+			authorization URL in the jidp README.</p>
+	</main>
+
+	<!-- The only script in jidp's pages: it reads the values jidp put in this page's URL. -->
+	<script>
+		const params = new URLSearchParams(window.location.search);
+		const show = id => document.getElementById(id).classList.remove('hidden');
+		const text = (id, value) => document.getElementById(id).textContent = value;
+		const redirectUri = window.location.origin + window.location.pathname;
+		if (params.has('code')) {
+			text('code', params.get('code'));
+			text('state', params.get('state') || '(none)');
+			text('curl', 'curl -s -u ac-client:ac-secret ' + window.location.origin + '/oauth2/token \\\n'
+				+ '  -d grant_type=authorization_code \\\n'
+				+ '  -d code=' + params.get('code') + ' \\\n'
+				+ '  -d redirect_uri=' + redirectUri + ' \\\n'
+				+ '  -d code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk');
+			show('success');
+		} else if (params.has('error')) {
+			text('error', params.get('error'));
+			text('description', params.get('error_description') || '');
+			show('failure');
+		} else {
+			show('empty');
+		}
+	</script>
+</body>
+</html>

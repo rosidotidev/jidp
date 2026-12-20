@@ -1,0 +1,107 @@
+<h2 mat-dialog-title class="title">
+  <mat-icon>{{ isNew ? 'add_circle' : 'edit' }}</mat-icon>
+  {{ isNew ? 'New client' : 'Edit ' + original.clientId }}
+</h2>
+<form #form="ngForm" (ngSubmit)="save()">
+  <mat-dialog-content class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Client id</mat-label>
+      <input matInput name="clientId" [(ngModel)]="client.clientId" required>
+      <mat-icon matPrefix>badge</mat-icon>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput name="clientName" [(ngModel)]="client.clientName" required>
+      <mat-icon matPrefix>label</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Authentication methods</mat-label>
+      <mat-select name="methods" [(ngModel)]="methods" multiple required>
+        @for (m of authenticationMethods; track m) {
+          <mat-option [value]="m">{{ m }}</mat-option>
+        }
+      </mat-select>
+      <mat-hint>"none" = public client (no secret, PKCE)</mat-hint>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Secret</mat-label>
+      <input matInput name="clientSecret" type="password" [(ngModel)]="client.clientSecret"
+        [disabled]="isPublic" autocomplete="new-password">
+      <mat-icon matPrefix>key</mat-icon>
+      <mat-hint>{{ isPublic ? 'Public clients have no secret' : isNew ? '' : 'Empty = keep the current one' }}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Grant types</mat-label>
+      <mat-select name="grants" [(ngModel)]="grants" multiple required>
+        @for (g of grantTypes; track g) {
+          <mat-option [value]="g">{{ g }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Redirect URIs</mat-label>
+      <mat-chip-grid #uriGrid>
+        @for (uri of redirectUris; track uri) {
+          <mat-chip-row (removed)="remove(redirectUris, uri)">
+            {{ uri }}
+            <button matChipRemove [attr.aria-label]="'Remove ' + uri"><mat-icon>cancel</mat-icon></button>
+          </mat-chip-row>
+        }
+        <input placeholder="http://127.0.0.1:9000/demo/callback.html, then Enter" [matChipInputFor]="uriGrid"
+          (matChipInputTokenEnd)="add(redirectUris, $event)">
+      </mat-chip-grid>
+      <mat-hint>Use 127.0.0.1, not localhost</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Scopes</mat-label>
+      <mat-chip-grid #scopeGrid>
+        @for (scope of scopes; track scope) {
+          <mat-chip-row (removed)="remove(scopes, scope)">
+            {{ scope }}
+            <button matChipRemove [attr.aria-label]="'Remove ' + scope"><mat-icon>cancel</mat-icon></button>
+          </mat-chip-row>
+        }
+        <input placeholder="openid, api.read... then Enter" [matChipInputFor]="scopeGrid"
+          (matChipInputTokenEnd)="add(scopes, $event)">
+      </mat-chip-grid>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Access token lifetime</mat-label>
+      <input matInput name="accessTtl" type="number" min="1" [(ngModel)]="client.accessTokenTtlSeconds" required>
+      <span matTextSuffix>seconds</span>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Refresh token lifetime</mat-label>
+      <input matInput name="refreshTtl" type="number" min="0" [(ngModel)]="client.refreshTokenTtlSeconds">
+      <span matTextSuffix>seconds</span>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>Signing key</mat-label>
+      <mat-select name="signingKey" [(ngModel)]="client.signingKey">
+        @if (isNew) {
+          <mat-option [value]="null">New key named after the client id</mat-option>
+        }
+        @for (k of keys; track k.id) {
+          <mat-option [value]="k.name">{{ k.name }} ({{ k.kid.slice(0, 10) }}…)</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>key</mat-icon>
+      <mat-hint>Logical name from the registry: clients with the same name get the same kid</mat-hint>
+    </mat-form-field>
+
+    <mat-slide-toggle name="requirePkce" [(ngModel)]="client.requirePkce">Require PKCE</mat-slide-toggle>
+    <mat-slide-toggle name="requireConsent" [(ngModel)]="client.requireConsent">Require consent</mat-slide-toggle>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="form.invalid">
+      <mat-icon>save</mat-icon> Save
+    </button>
+  </mat-dialog-actions>
+</form>

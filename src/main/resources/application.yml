@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: jidp
+
+  # H2 in a file (./data/jidp.mv.db, relative to the folder jidp is started from):
+  # data survives a restart. Open it in the H2 console with this same JDBC URL.
+  datasource:
+    url: jdbc:h2:file:./data/jidp
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true          # http://localhost:9000/h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update       # tables are created from the JPA entities
+    defer-datasource-initialization: true   # run data.sql after the tables exist
+    open-in-view: false
+  sql:
+    init:
+      mode: always           # load the seed data from data.sql
+
+server:
+  port: 9000
+  error:
+    include-message: always  # the admin API explains why a request is refused (e.g. "Client id already used")
+
+jidp:
+  # Where authorizations (codes and issued tokens) are stored:
+  #   jpa    - in the oauth_authorization table, visible in the H2 console (default)
+  #   memory - in memory only, faster for performance runs
+  authorization-store: jpa
+  h2-console:
+    # Folder of .h2.server.properties, written at every start so that the H2 console
+    # login form shows the database above (JDBC URL and user name).
+    settings-dir: ./data
+  cors:
+    # Browser apps on their own server that may call jidp (discovery, JWKS, token, userinfo, admin API):
+    # the admin app (port 4200) and the Angular "Hello jidp" demo (port 4201).
+    allowed-origins: http://127.0.0.1:4200,http://127.0.0.1:4201

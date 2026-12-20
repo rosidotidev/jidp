@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>App 1 - Sign in</title>
+	<link rel="stylesheet" href="/login.css">
+	<style>
+		main { border-top: 6px solid #0b6bcb; }
+		button { background: #0b6bcb; color: #fff; border: none; border-radius: 4px; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>App 1</h1>
+		<p class="subtitle">Sign in to App 1 (jidp test login page)</p>
+		<form method="post" action="/login">
+			<label for="username">User name</label>
+			<input id="username" name="username" type="text" autocomplete="username" required autofocus>
+			<label for="password">Password</label>
+			<input id="password" name="password" type="password" autocomplete="current-password" required>
+			<button type="submit">Sign in</button>
+		</form>
+	</main>
+</body>
+</html>

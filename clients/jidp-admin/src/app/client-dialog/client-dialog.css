@@ -1,0 +1,2 @@
+/* Common dialog styles are in shared/dialog.css. */
+.grid .wide { grid-column: 1 / -1; }

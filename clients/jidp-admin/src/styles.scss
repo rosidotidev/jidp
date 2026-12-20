@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+
+// Material 3 theme: violet primary, orange tertiary (accents), light.
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, #f3e8ff 0, transparent 40%),
+    radial-gradient(circle at 90% 10%, #ffedd5 0, transparent 35%),
+    var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+// Snackbars: green for success, red for errors.
+.snack-ok { @include mat.snack-bar-overrides((container-color: #166534, supporting-text-color: #fff, button-color: #bbf7d0)); }
+.snack-error { @include mat.snack-bar-overrides((container-color: #991b1b, supporting-text-color: #fff, button-color: #fecaca)); }

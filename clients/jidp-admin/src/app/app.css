@@ -1,0 +1,19 @@
+.bar {
+  background: linear-gradient(90deg, #6d28d9, #c026d3 55%, #f97316);
+  color: #fff;
+  gap: 0.75rem;
+  box-shadow: var(--mat-sys-level2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 32px; width: 32px; height: 32px; }
+.titles { display: flex; flex-direction: column; line-height: 1.2; }
+.title { font: var(--mat-sys-title-large); font-weight: 600; }
+.subtitle { font: var(--mat-sys-label-small); opacity: 0.85; }
+.spacer { flex: 1; }
+.user {
+  color: #fff; font: var(--mat-sys-label-large);
+  background: rgb(255 255 255 / 0.18); border-radius: 999px;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
