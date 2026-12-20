@@ -1,5 +1,4 @@
 # jidp
-
 A small OAuth 2.0 Identity Provider built on Spring Boot 4 and Spring
 Authorization Server, for functional and performance tests. It supports the
 Client Credentials and Authorization Code (with PKCE) flows, issues RS256
